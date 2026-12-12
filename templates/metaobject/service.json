@@ -88,7 +88,7 @@
         "button_WDEdwx": {
           "type": "button",
           "settings": {
-            "button_label": "Let's talk",
+            "button_label": "Get started",
             "button_link": "/contact-us",
             "button_style_secondary": false,
             "button_arrow": true,
