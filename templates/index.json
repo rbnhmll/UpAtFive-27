@@ -197,7 +197,7 @@
         "subheading_MeyMU7": {
           "type": "subheading",
           "settings": {
-            "subheading": "How we work",
+            "subheading": "How I work",
             "text_size": "h4",
             "subheading_tag": "h2",
             "show_dash": true,
@@ -207,7 +207,7 @@
         "heading_NfVKFj": {
           "type": "heading",
           "settings": {
-            "heading": "It starts with a hello<strong>.</strong>",
+            "heading": "It starts with a connection<strong>.</strong>",
             "heading_size": "h1",
             "heading_tag": "h3",
             "accent_strong": true
@@ -225,7 +225,7 @@
         "text_aeYdkF": {
           "type": "text",
           "settings": {
-            "text": "<p>Clear human communication from start to finish. Fully centred on your goals.</p>",
+            "text": "<p>Human to human communication from start to finish. Fully centred on your goals. Carefully built by one person.</p>",
             "accent_strong": false
           }
         }
@@ -256,7 +256,7 @@
           "type": "column",
           "settings": {
             "title": "Brief",
-            "text": "<p>Tell us about your goals, your dreams or what needs fixing.</p>",
+            "text": "<p>Tell me about your goals, your dreams or what needs fixing.</p>",
             "link_label": "",
             "link": "",
             "corner_text": "01",
@@ -358,7 +358,7 @@
         "text_DKKLCb": {
           "type": "text",
           "settings": {
-            "text": "<p>Every client's needs are different. A consult can help us narrow down which areas we can best support your business goals.</p>",
+            "text": "<p>Every client's needs are different. A consult can help us narrow down which areas I can best support your business goals.</p>",
             "accent_strong": false
           }
         }

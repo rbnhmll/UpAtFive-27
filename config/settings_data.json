@@ -157,7 +157,7 @@
           "button_label": "#fcfcfc",
           "secondary_button_label": "#020912",
           "shadow": "#020912",
-          "accent": "#ffdfb8"
+          "accent": "#D26030"
         }
       },
       "scheme-2": {
@@ -169,7 +169,7 @@
           "button_label": "#e4f6ff",
           "secondary_button_label": "#020912",
           "shadow": "#020912",
-          "accent": "#ffdfb8"
+          "accent": "#D26030"
         }
       },
       "scheme-3": {
@@ -205,7 +205,7 @@
           "button_label": "#ffdfb8",
           "secondary_button_label": "#020912",
           "shadow": "#020912",
-          "accent": "#e4f6ff"
+          "accent": "#619EE0"
         }
       }
     }
