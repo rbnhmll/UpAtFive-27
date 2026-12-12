@@ -80,7 +80,7 @@
         "name_kBcxj4": {
           "type": "name",
           "settings": {
-            "name": "About Robin Hamill",
+            "name": "About Robin&nbsp;",
             "heading_size": "h2",
             "heading_tag": "h2",
             "accent_strong": false
@@ -111,7 +111,7 @@
         "button_EpQFXT": {
           "type": "button",
           "settings": {
-            "button_label": "Work with me",
+            "button_label": "Connect with Robin",
             "button_link": "shopify://pages/contact-us",
             "button_style_secondary": false,
             "button_arrow": true

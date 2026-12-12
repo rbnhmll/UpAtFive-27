@@ -207,7 +207,7 @@
         "heading_NfVKFj": {
           "type": "heading",
           "settings": {
-            "heading": "It starts with a connection<strong>.</strong>",
+            "heading": "Start with a human connection<strong>.</strong>",
             "heading_size": "h1",
             "heading_tag": "h3",
             "accent_strong": true
@@ -256,7 +256,7 @@
           "type": "column",
           "settings": {
             "title": "Brief",
-            "text": "<p>Tell me about your goals, your dreams or what needs fixing.</p>",
+            "text": "<p>Tell me about your goals, what you're building, or what can be improved.</p>",
             "link_label": "",
             "link": "",
             "corner_text": "01",
@@ -270,7 +270,7 @@
           "type": "column",
           "settings": {
             "title": "Proposal",
-            "text": "<p>Detailed and transparent scope, timeline and price. No surprises. Just deliverables.</p>",
+            "text": "<p>Detailed and transparent scope, timeline and price. No surprises. Just results.</p>",
             "link_label": "",
             "link": "",
             "corner_text": "02",
@@ -283,7 +283,7 @@
         "column_8Dz7Xk": {
           "type": "column",
           "settings": {
-            "title": "Build",
+            "title": "Act",
             "text": "<p>And now the fun part. Create. Feedback early and often, with room to be nimble.</p>",
             "link_label": "",
             "link": "",
