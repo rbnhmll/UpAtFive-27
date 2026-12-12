@@ -751,11 +751,11 @@
     "logo_grid_a7BgxW": {
       "type": "logo-grid",
       "blocks": {
-        "client_JNVYmM": {
+        "client_dhYUE7": {
           "type": "client",
           "settings": {
-            "client": "pascha",
-            "scale": 90,
+            "client": "halo-bar",
+            "scale": 100,
             "offset_y": 0
           }
         },
@@ -763,7 +763,31 @@
           "type": "client",
           "settings": {
             "client": "yorkshire-valley-farms",
-            "scale": 115,
+            "scale": 120,
+            "offset_y": 0
+          }
+        },
+        "client_JNVYmM": {
+          "type": "client",
+          "settings": {
+            "client": "pascha",
+            "scale": 100,
+            "offset_y": 0
+          }
+        },
+        "client_pkzaEQ": {
+          "type": "client",
+          "settings": {
+            "client": "mockingbird",
+            "scale": 100,
+            "offset_y": 0
+          }
+        },
+        "client_axNNra": {
+          "type": "client",
+          "settings": {
+            "client": "skiis-biikes",
+            "scale": 100,
             "offset_y": 0
           }
         },
@@ -775,27 +799,11 @@
             "offset_y": 0
           }
         },
-        "client_pkzaEQ": {
-          "type": "client",
-          "settings": {
-            "client": "mockingbird",
-            "scale": 160,
-            "offset_y": 0
-          }
-        },
-        "client_axNNra": {
-          "type": "client",
-          "settings": {
-            "client": "skiis-biikes",
-            "scale": 150,
-            "offset_y": 0
-          }
-        },
         "client_Bg6PLV": {
           "type": "client",
           "settings": {
             "client": "jenny-bird",
-            "scale": 160,
+            "scale": 100,
             "offset_y": 0
           }
         },
@@ -817,6 +825,7 @@
         },
         "client_EgWihf": {
           "type": "client",
+          "disabled": true,
           "settings": {
             "client": "canada-learning-code",
             "scale": 100,
@@ -825,11 +834,12 @@
         }
       },
       "block_order": [
-        "client_JNVYmM",
+        "client_dhYUE7",
         "client_4TketU",
-        "client_pitfY9",
+        "client_JNVYmM",
         "client_pkzaEQ",
         "client_axNNra",
+        "client_pitfY9",
         "client_Bg6PLV",
         "client_pTyC9W",
         "client_pLhmGK",
@@ -845,7 +855,7 @@
         "columns_mobile": 2,
         "logo_height": 60,
         "gap_horizontal": 20,
-        "gap_vertical": 20,
+        "gap_vertical": 48,
         "grayscale": false,
         "open_new_tab": true,
         "color_scheme": "",
