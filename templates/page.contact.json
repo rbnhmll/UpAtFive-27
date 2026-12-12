@@ -35,10 +35,10 @@
         "heading_WdcbjP": {
           "type": "heading",
           "settings": {
-            "heading": "Get in touch.",
+            "heading": "Get in touch<strong>.</strong>",
             "heading_size": "h0",
             "heading_tag": "h2",
-            "accent_strong": false
+            "accent_strong": true
           }
         },
         "text_3yyUwV": {
