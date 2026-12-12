@@ -75,7 +75,8 @@
                     class="image-with-text__heading inline-richtext {{ block.settings.heading_size }}{% if block.settings.accent_strong %} accent-strong{% endif %}"
                     {{ block.shopify_attributes }}
                   >
-                    {{ block.settings.heading | replace: '[br]', '<br>' }}
+                    {%- assign heading_html = block.settings.heading | replace: '[br]', '<br>' -%}
+                    {% render 'accent-text', html: heading_html, accent: block.settings.accent_strong %}
                   </h2>
                 {%- when 'caption' -%}
                   <p
@@ -86,7 +87,7 @@
                   </p>
                 {%- when 'text' -%}
                   <div class="image-with-text__text rte {{ block.settings.text_style }}{% if block.settings.accent_strong %} accent-strong{% endif %}" {{ block.shopify_attributes }}>
-                    {{ block.settings.text }}
+                    {% render 'accent-text', html: block.settings.text, accent: block.settings.accent_strong %}
                   </div>
                 {%- when 'button' -%}
                   {%- if block.settings.button_label != blank -%}
@@ -391,7 +392,7 @@
           "id": "accent_strong",
           "default": false,
           "label": "Use accent color for bold text",
-          "info": "Bold text in this block uses the color scheme's accent color"
+          "info": "Bold text in this block is shown in the color scheme's accent color as decoration, so screen readers don't treat it as emphasis"
         }
       ]
     },
@@ -476,7 +477,7 @@
           "id": "accent_strong",
           "default": false,
           "label": "Use accent color for bold text",
-          "info": "Bold text in this block uses the color scheme's accent color"
+          "info": "Bold text in this block is shown in the color scheme's accent color as decoration, so screen readers don't treat it as emphasis"
         }
       ]
     },

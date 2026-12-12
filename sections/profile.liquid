@@ -123,7 +123,8 @@
                 class="profile__name inline-richtext {{ block.settings.heading_size }}{% if block.settings.accent_strong %} accent-strong{% endif %}"
                 {{ block.shopify_attributes }}
               >
-                {{ block.settings.name | replace: '[br]', '<br>' }}
+                {%- assign name_html = block.settings.name | replace: '[br]', '<br>' -%}
+                {% render 'accent-text', html: name_html, accent: block.settings.accent_strong %}
               </{{ name_tag }}>
 
             {%- when 'role' -%}
@@ -136,7 +137,7 @@
                 class="profile__bio rte {{ block.settings.text_style }}{% if block.settings.accent_strong %} accent-strong{% endif %}"
                 {{ block.shopify_attributes }}
               >
-                {{ block.settings.text }}
+                {% render 'accent-text', html: block.settings.text, accent: block.settings.accent_strong %}
               </div>
 
             {%- when 'quote' -%}
@@ -514,7 +515,7 @@
           "id": "accent_strong",
           "default": false,
           "label": "Use accent color for bold text",
-          "info": "Bold text in this block uses the color scheme's accent color"
+          "info": "Bold text in this block is shown in the color scheme's accent color as decoration, so screen readers don't treat it as emphasis"
         }
       ]
     },
@@ -567,7 +568,7 @@
           "id": "accent_strong",
           "default": false,
           "label": "Use accent color for bold text",
-          "info": "Bold text in this block uses the color scheme's accent color"
+          "info": "Bold text in this block is shown in the color scheme's accent color as decoration, so screen readers don't treat it as emphasis"
         }
       ]
     },

@@ -60,7 +60,8 @@
                   style="--animation-order: {{ forloop.index }};"
                 {% endif %}
               >
-                {{ block.settings.heading | replace: '[br]', '<br>' }}
+                {%- assign heading_html = block.settings.heading | replace: '[br]', '<br>' -%}
+                {% render 'accent-text', html: heading_html, accent: block.settings.accent_strong %}
               </{{ heading_tag }}>
             {%- when 'subheading' -%}
               {%- assign subheading_tag = block.settings.subheading_tag | default: 'h3' -%}
@@ -72,7 +73,8 @@
                   style="--animation-order: {{ forloop.index }};"
                 {% endif %}
               >
-                <span>{{ block.settings.subheading | replace: '[br]', '<br>' }}</span>
+                {%- assign subheading_html = block.settings.subheading | replace: '[br]', '<br>' -%}
+                <span>{% render 'accent-text', html: subheading_html, accent: block.settings.accent_strong %}</span>
               </{{ subheading_tag }}>
             {%- when 'caption' -%}
               <p
@@ -94,7 +96,7 @@
                   style="--animation-order: {{ forloop.index }};"
                 {% endif %}
               >
-                {{ block.settings.text }}
+                {% render 'accent-text', html: block.settings.text, accent: block.settings.accent_strong %}
               </div>
             {%- when 'button' -%}
               <div
@@ -364,7 +366,7 @@
           "id": "accent_strong",
           "default": false,
           "label": "Use accent color for bold text",
-          "info": "Bold text in this block uses the color scheme's accent color"
+          "info": "Bold text in this block is shown in the color scheme's accent color as decoration, so screen readers don't treat it as emphasis"
         }
       ]
     },
@@ -420,7 +422,7 @@
           "id": "accent_strong",
           "default": false,
           "label": "Use accent color for bold text",
-          "info": "Bold text in this block uses the color scheme's accent color"
+          "info": "Bold text in this block is shown in the color scheme's accent color as decoration, so screen readers don't treat it as emphasis"
         }
       ]
     },
@@ -489,7 +491,7 @@
           "id": "accent_strong",
           "default": false,
           "label": "Use accent color for bold text",
-          "info": "Bold text in this block uses the color scheme's accent color"
+          "info": "Bold text in this block is shown in the color scheme's accent color as decoration, so screen readers don't treat it as emphasis"
         }
       ]
     },

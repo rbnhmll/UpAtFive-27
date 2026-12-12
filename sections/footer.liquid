@@ -77,7 +77,10 @@
                 {% endif %}
               >
                 {%- if block.settings.heading != blank -%}
-                  <h2 class="footer-block__heading inline-richtext">{{- block.settings.heading | replace: '[br]', '<br>' -}}</h2>
+                  {%- assign heading_html = block.settings.heading | replace: '[br]', '<br>' -%}
+                  <h2 class="footer-block__heading inline-richtext">
+                    {%- render 'accent-text', html: heading_html, accent: block.settings.accent_strong -%}
+                  </h2>
                 {%- endif -%}
 
                 {%- case block.type -%}
@@ -85,7 +88,7 @@
                     {% render block %}
                   {%- when 'text' -%}
                     <div class="footer-block__details-content rte">
-                      {{ block.settings.subtext }}
+                      {% render 'accent-text', html: block.settings.subtext, accent: block.settings.accent_strong %}
                     </div>
                   {%- when 'link_list' -%}
                     {%- if block.settings.menu != blank -%}
@@ -139,10 +142,14 @@
                         </div>
                       {%- endif -%}
                       {%- if settings.brand_headline != blank -%}
-                        <h2 class="footer-block__heading rte">{{ settings.brand_headline }}</h2>
+                        <h2 class="footer-block__heading rte">
+                          {%- render 'accent-text', html: settings.brand_headline, accent: block.settings.accent_strong -%}
+                        </h2>
                       {%- endif -%}
                       {%- if settings.brand_description != blank -%}
-                        <div class="rte">{{ settings.brand_description }}</div>
+                        <div class="rte">
+                          {%- render 'accent-text', html: settings.brand_description, accent: block.settings.accent_strong -%}
+                        </div>
                       {%- endif -%}
                       {%- if block.settings.show_social and has_social_icons -%}
                         {%- render 'social-icons', class: 'footer__list-social' -%}
@@ -400,7 +407,7 @@
           "id": "accent_strong",
           "default": false,
           "label": "Use accent color for bold text",
-          "info": "Bold text in this block uses the color scheme's accent color"
+          "info": "Bold text in this block is shown in the color scheme's accent color as decoration, so screen readers don't treat it as emphasis"
         }
       ]
     },
@@ -424,7 +431,7 @@
           "id": "accent_strong",
           "default": false,
           "label": "Use accent color for bold text",
-          "info": "Bold text in this block uses the color scheme's accent color"
+          "info": "Bold text in this block is shown in the color scheme's accent color as decoration, so screen readers don't treat it as emphasis"
         }
       ]
     },
@@ -450,7 +457,7 @@
           "id": "accent_strong",
           "default": false,
           "label": "Use accent color for bold text",
-          "info": "Bold text in this block uses the color scheme's accent color"
+          "info": "Bold text in this block is shown in the color scheme's accent color as decoration, so screen readers don't treat it as emphasis"
         }
       ]
     },

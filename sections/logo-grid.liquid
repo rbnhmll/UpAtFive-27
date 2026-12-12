@@ -30,7 +30,8 @@
   >
     {%- unless section.settings.title == blank -%}
       <h2 class="logo-grid__title inline-richtext {{ section.settings.heading_size }} logo-grid__title--{{ section.settings.heading_alignment }}{% if section.settings.accent_strong %} accent-strong{% endif %}">
-        {{ section.settings.title | replace: '[br]', '<br>' }}
+        {%- assign title_html = section.settings.title | replace: '[br]', '<br>' -%}
+        {% render 'accent-text', html: title_html, accent: section.settings.accent_strong %}
       </h2>
     {%- endunless -%}
 
@@ -139,7 +140,7 @@
       "id": "accent_strong",
       "default": false,
       "label": "Use accent color for bold text",
-      "info": "Bold text in the heading uses the color scheme's accent color"
+      "info": "Bold text in the heading is shown in the color scheme's accent color as decoration, so screen readers don't treat it as emphasis"
     },
     {
       "type": "header",

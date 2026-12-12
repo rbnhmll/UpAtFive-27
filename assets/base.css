@@ -3658,10 +3658,11 @@ details-disclosure > details {
   }
 }
 
-/* Accent bold text: add `accent-strong` to any rich text container to colour its
-   bold text with the colour scheme's accent (falls back to the button colour). */
-.accent-strong strong,
-.accent-strong b {
+/* Accent text: bold that the "Use accent color for bold text" setting turns into
+   decoration (snippets/accent-text.liquid swaps <strong> for this span). Coloured
+   with the scheme's accent (falls back to the button colour) and kept bold so it
+   looks as before. */
+.accent-text {
   color: rgb(var(--color-accent, var(--color-button)));
 }
 

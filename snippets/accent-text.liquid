@@ -1,0 +1,19 @@
+{% doc %}
+  Outputs rich text, turning bold into accent-coloured decoration when `accent` is on.
+
+  The editor's bold button is how merchants mark accent text (e.g. "Shopify<strong>.</strong>"),
+  but <strong> means "important", which a coloured full stop isn't. With `accent`, each
+  <strong>/<b> becomes <span class="accent-text">, so it looks the same without telling
+  assistive tech that it's emphasis. Without `accent`, the HTML is output unchanged.
+
+  @param {string} html - Rich text or inline rich text HTML.
+  @param {boolean} [accent] - Treat bold as accent decoration. Defaults to false.
+
+  @example
+  {% render 'accent-text', html: block.settings.heading, accent: block.settings.accent_strong %}
+{% enddoc %}
+{%- if accent -%}
+  {{- html | replace: '<strong>', '<span class="accent-text">' | replace: '</strong>', '</span>' | replace: '<b>', '<span class="accent-text">' | replace: '</b>', '</span>' -}}
+{%- else -%}
+  {{- html -}}
+{%- endif -%}
