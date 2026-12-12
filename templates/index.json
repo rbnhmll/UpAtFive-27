@@ -502,6 +502,98 @@
         "anchor_id": ""
       }
     },
+    "profile_qWP93X": {
+      "type": "profile",
+      "blocks": {
+        "eyebrow_3NKaVQ": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "Meet Up at Five",
+            "show_dash": false
+          }
+        },
+        "name_3Kbffk": {
+          "type": "name",
+          "disabled": true,
+          "settings": {
+            "name": "About Robin Hamill",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "accent_strong": false
+          }
+        },
+        "role_t8dBXV": {
+          "type": "role",
+          "disabled": true,
+          "settings": {
+            "role": "Owner & Shopify Consultant",
+            "text_size": "subtitle"
+          }
+        },
+        "bio_rfDiqP": {
+          "type": "bio",
+          "settings": {
+            "text": "<p><strong>Up at Five is a small shop run by Robin Hamill, not some anonymous big agency.</strong></p><p>This means you are connected with the source from step one. No handing you off to another team once the contract is signed. We work together directly, using real human to human intelligence and communication, so that your vision is never lost in translation.</p>",
+            "text_style": "body",
+            "accent_strong": false
+          }
+        },
+        "fact_Pw39dp": {
+          "type": "fact",
+          "disabled": true,
+          "settings": {
+            "label": "Based in",
+            "value": "Toronto, Canada"
+          }
+        },
+        "fact_KyPYiM": {
+          "type": "fact",
+          "settings": {
+            "label": "Experience",
+            "value": "10+ years"
+          }
+        },
+        "button_gAmtGT": {
+          "type": "button",
+          "settings": {
+            "button_label": "Learn more",
+            "button_link": "shopify://pages/about",
+            "button_style_secondary": false,
+            "button_arrow": true
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow_3NKaVQ",
+        "name_3Kbffk",
+        "role_t8dBXV",
+        "bio_rfDiqP",
+        "fact_Pw39dp",
+        "fact_KyPYiM",
+        "button_gAmtGT"
+      ],
+      "custom_css": [],
+      "name": "Profile",
+      "settings": {
+        "image": "shopify://shop_images/robin.png",
+        "photo_shape": "square",
+        "corner_accent": true,
+        "photo_zoom": 100,
+        "photo_size": 100,
+        "show_border": false,
+        "desktop_photo_width": "medium",
+        "layout": "text_first",
+        "mobile_photo_below": false,
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "",
+        "person_schema": false,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "anchor_id": ""
+      }
+    },
     "rich_text_teA8dU": {
       "type": "rich-text",
       "blocks": {
@@ -833,6 +925,7 @@
     "multicolumn_97cCXG",
     "rich_text_h8WXpL",
     "multicolumn_4Xiy9f",
+    "profile_qWP93X",
     "rich_text_teA8dU",
     "rich_text_iMPNbT",
     "featured_blog_YYHjDT",
