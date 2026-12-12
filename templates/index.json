@@ -116,7 +116,7 @@
         "metric_a1": {
           "type": "metric",
           "settings": {
-            "number": "9 years",
+            "number": "10 years",
             "label": "Shopify experience"
           }
         },
@@ -137,8 +137,8 @@
         "metric_a4": {
           "type": "metric",
           "settings": {
-            "number": "100+",
-            "label": "Metric name"
+            "number": "1000+",
+            "label": "Sunrises witnessed"
           }
         }
       },
