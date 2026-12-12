@@ -1,0 +1,727 @@
+{%- render 'section-anchor' -%}
+{{ 'section-profile.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign image = section.settings.image
+  assign shape = section.settings.photo_shape
+
+  assign fetch_priority = 'auto'
+  if section.index == 1
+    assign fetch_priority = 'high'
+  endif
+
+  # Share of the page width the photo column takes on desktop, then the photo's size within it.
+  case section.settings.desktop_photo_width
+    when 'small'
+      assign column_share = 0.3333
+    when 'large'
+      assign column_share = 0.5
+    else
+      assign column_share = 0.4
+  endcase
+  assign photo_share = section.settings.photo_size | divided_by: 100.0
+  assign desktop_vw = column_share | times: photo_share | times: 100 | round
+  assign mobile_vw = photo_share | times: 100 | round
+  assign desktop_px = settings.page_width | minus: 100 | times: column_share | times: photo_share | round
+
+  assign focal_point = 'center center'
+  if image != blank and image.presentation.focal_point != blank
+    assign focal_point = image.presentation.focal_point
+  endif
+
+  assign zoom = section.settings.photo_zoom | divided_by: 100.0
+
+  assign ratio = 1
+  case shape
+    when 'adapt'
+      if image != blank
+        assign ratio = image.aspect_ratio
+      endif
+    when 'portrait', 'arch'
+      assign ratio = 0.8
+    when 'tall'
+      assign ratio = 0.6667
+    when 'landscape'
+      assign ratio = 1.5
+  endcase
+-%}
+
+<div class="profile section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div
+      class="profile__grid profile__grid--{{ section.settings.desktop_photo_width }} profile__grid--{{ section.settings.desktop_content_position }}{% if section.settings.layout == 'text_first' %} profile__grid--reverse{% endif %}{% if section.settings.mobile_photo_below %} profile__grid--mobile-reverse{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    >
+      <div class="profile__photo-item" style="--profile-photo-size: {{ section.settings.photo_size }}%;">
+        <div
+          class="profile__photo profile__photo--{{ shape }} media{% if section.settings.corner_accent %} profile__photo--corner{% endif %}{% if section.settings.show_border %} profile__photo--border{% endif %}{% if image == blank %} placeholder{% endif %}"
+          style="--profile-ratio: {{ ratio }}; --profile-zoom: {{ zoom }}; --profile-focal: {{ focal_point }};"
+        >
+          {%- if image != blank -%}
+            {%- capture sizes -%}
+              (min-width: {{ settings.page_width }}px) {{ desktop_px }}px, (min-width: 750px) {{ desktop_vw }}vw, {{ mobile_vw }}vw
+            {%- endcapture -%}
+            {%- liquid
+              assign alt = image.alt
+              if alt == blank
+                assign name_block = section.blocks | where: 'type', 'name' | first
+                assign alt = name_block.settings.name | replace: '[br]', ' ' | strip_html | strip
+              endif
+              assign image_style = 'object-position: ' | append: focal_point | append: ';'
+            -%}
+            {{
+              image
+              | image_url: width: 1500
+              | image_tag: sizes: sizes, widths: '240, 360, 480, 640, 800, 1000, 1200, 1500', fetchpriority: fetch_priority, alt: alt, style: image_style
+            }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div
+        id="Profile--{{ section.id }}"
+        class="profile__content profile__content--desktop-{{ section.settings.desktop_content_alignment }} profile__content--mobile-{{ section.settings.mobile_content_alignment }}"
+      >
+        {%- assign in_facts = false -%}
+        {%- for block in section.blocks -%}
+          {%- comment -%} Consecutive fact blocks share one <dl>. {%- endcomment -%}
+          {%- if block.type == 'fact' and in_facts == false -%}
+            {{- '<dl class="profile__facts">' -}}
+            {%- assign in_facts = true -%}
+          {%- elsif block.type != 'fact' and in_facts -%}
+            {{- '</dl>' -}}
+            {%- assign in_facts = false -%}
+          {%- endif -%}
+
+          {%- case block.type -%}
+            {%- when 'eyebrow' -%}
+              <p
+                class="profile__eyebrow caption-with-letter-spacing{% if block.settings.show_dash %} profile__eyebrow--dash{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.text | escape }}
+              </p>
+
+            {%- when 'name' -%}
+              {%- assign name_tag = block.settings.heading_tag | default: 'h2' -%}
+              <{{ name_tag }}
+                class="profile__name inline-richtext {{ block.settings.heading_size }}{% if block.settings.accent_strong %} accent-strong{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.name | replace: '[br]', '<br>' }}
+              </{{ name_tag }}>
+
+            {%- when 'role' -%}
+              <p class="profile__role {{ block.settings.text_size }}" {{ block.shopify_attributes }}>
+                {{ block.settings.role | escape }}
+              </p>
+
+            {%- when 'bio' -%}
+              <div
+                class="profile__bio rte {{ block.settings.text_style }}{% if block.settings.accent_strong %} accent-strong{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.text }}
+              </div>
+
+            {%- when 'quote' -%}
+              {%- if block.settings.quote != blank -%}
+                <blockquote class="profile__quote {{ block.settings.text_size }}" {{ block.shopify_attributes }}>
+                  <p>{{ block.settings.quote | escape | newline_to_br }}</p>
+                </blockquote>
+              {%- endif -%}
+
+            {%- when 'fact' -%}
+              <div class="profile__fact" {{ block.shopify_attributes }}>
+                <dt class="profile__fact-label caption-with-letter-spacing">{{ block.settings.label | escape }}</dt>
+                <dd class="profile__fact-value">{{ block.settings.value }}</dd>
+              </div>
+
+            {%- when 'signature' -%}
+              {%- if block.settings.image != blank -%}
+                <div
+                  class="profile__signature"
+                  style="--signature-width: {{ block.settings.width }}px;"
+                  {{ block.shopify_attributes }}
+                >
+                  {%- assign signature_width = block.settings.width | times: 2 -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: signature_width
+                    | image_tag: loading: 'lazy', alt: block.settings.image.alt
+                  }}
+                </div>
+              {%- endif -%}
+
+            {%- when 'partner_badge' -%}
+              <div class="profile__badge" {{ block.shopify_attributes }}>
+                {%- if block.settings.link != blank -%}
+                  <a href="{{ block.settings.link }}" class="profile__badge-link">
+                {%- endif -%}
+                {%- if block.settings.variant == 'inverted' -%}
+                  {%- render 'icon-shopify-partners-inverted', class: 'profile__badge-logo' -%}
+                {%- else -%}
+                  {%- render 'icon-shopify-partners', class: 'profile__badge-logo' -%}
+                {%- endif -%}
+                {%- if block.settings.link != blank -%}
+                  </a>
+                {%- endif -%}
+              </div>
+
+            {%- when 'social' -%}
+              <div class="profile__social" {{ block.shopify_attributes }}>
+                {%- render 'social-icons', class: 'profile__social-list' -%}
+              </div>
+
+            {%- when 'button' -%}
+              {%- if block.settings.button_label != blank -%}
+                <a
+                  {% if block.settings.button_link == blank %}
+                    role="link" aria-disabled="true"
+                  {% else %}
+                    href="{{ block.settings.button_link }}"
+                  {% endif %}
+                  class="profile__button button{% if block.settings.button_style_secondary %} button--secondary{% else %} button--primary{% endif %}"
+                  {{ block.shopify_attributes }}
+                >
+                  {{ block.settings.button_label | escape }}
+                  {%- if block.settings.button_arrow -%}
+                    <span class="button__arrow svg-wrapper" aria-hidden="true">
+                      {{- 'icon-arrow.svg' | inline_asset_content -}}
+                    </span>
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+        {%- if in_facts -%}
+          {{- '</dl>' -}}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{%- if section.settings.person_schema -%}
+  {%- liquid
+    assign name_block = section.blocks | where: 'type', 'name' | first
+    assign role_block = section.blocks | where: 'type', 'role' | first
+    assign bio_block = section.blocks | where: 'type', 'bio' | first
+
+    assign person_name = name_block.settings.name | replace: '[br]', ' ' | strip_html | strip
+    assign person_role = role_block.settings.role | strip
+    assign person_bio = bio_block.settings.text | strip_html | strip | truncatewords: 60
+
+    assign same_as = ''
+    assign social_keys = 'social_facebook_link,social_instagram_link,social_youtube_link,social_tiktok_link,social_twitter_link,social_snapchat_link,social_pinterest_link,social_tumblr_link,social_vimeo_link'
+    assign social_keys = social_keys | split: ','
+    for key in social_keys
+      if settings[key] != blank
+        assign same_as = same_as | append: settings[key] | append: '|||'
+      endif
+    endfor
+    assign same_as = same_as | split: '|||'
+  -%}
+  {%- if person_name != blank -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": {{ person_name | json }}
+        {%- if person_role != blank -%},
+          "jobTitle": {{ person_role | json }}
+        {%- endif -%}
+        {%- if person_bio != blank -%},
+          "description": {{ person_bio | json }}
+        {%- endif -%}
+        {%- if image != blank -%},
+          "image": {{ image | image_url: width: 1200 | prepend: 'https:' | json }}
+        {%- endif -%},
+        "worksFor": {
+          "@type": "Organization",
+          "name": {{ shop.name | json }},
+          "url": {{ request.origin | append: routes.root_url | json }}
+        }
+        {%- if same_as.size > 0 -%},
+          "sameAs": {{ same_as | json }}
+        {%- endif %}
+      }
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Profile",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Set a focal point on the image (Edit > Focal point) to choose what stays in frame when it's cropped"
+    },
+    {
+      "type": "select",
+      "id": "photo_shape",
+      "options": [
+        { "value": "adapt", "label": "Original" },
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "tall", "label": "Tall (2:3)" },
+        { "value": "landscape", "label": "Landscape (3:2)" },
+        { "value": "circle", "label": "Circle" },
+        { "value": "arch", "label": "Arch (4:5)" }
+      ],
+      "default": "portrait",
+      "label": "Shape",
+      "info": "Every shape except Original crops the photo"
+    },
+    {
+      "type": "checkbox",
+      "id": "corner_accent",
+      "default": true,
+      "label": "Round top-right corner",
+      "info": "Rounds one corner and removes the photo's background tint. Has no effect on the Circle and Arch shapes"
+    },
+    {
+      "type": "range",
+      "id": "photo_zoom",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "label": "Zoom",
+      "info": "Crops in tighter around the focal point, e.g. to turn a half-body shot into a headshot"
+    },
+    {
+      "type": "range",
+      "id": "photo_size",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "label": "Photo size",
+      "info": "Share of its column. Useful for smaller circle headshots"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "default": false,
+      "label": "Show border",
+      "info": "Thickness and colour come from Theme settings > Media"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_photo_width",
+      "options": [
+        { "value": "small", "label": "Small (one third)" },
+        { "value": "medium", "label": "Medium (two fifths)" },
+        { "value": "large", "label": "Large (half)" }
+      ],
+      "default": "medium",
+      "label": "Desktop photo column width"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        { "value": "image_first", "label": "Photo first" },
+        { "value": "text_first", "label": "Text first" }
+      ],
+      "default": "image_first",
+      "label": "Desktop layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_photo_below",
+      "default": false,
+      "label": "Show photo below text on mobile"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "middle", "label": "Middle" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "middle",
+      "label": "Desktop vertical alignment"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left",
+      "label": "Desktop text alignment"
+    },
+    {
+      "type": "select",
+      "id": "mobile_content_alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left",
+      "label": "Mobile text alignment"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "SEO"
+    },
+    {
+      "type": "checkbox",
+      "id": "person_schema",
+      "default": false,
+      "label": "Add Person structured data",
+      "info": "Describes this person to search engines using the Name, Role and Bio blocks, the photo and the theme's social links. Turn on for one profile per person, ideally on the About page"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "In-page navigation"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Section ID",
+      "info": "Optional. Link to this section with #your-id (e.g. #about). Use a unique ID per page."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "eyebrow",
+      "name": "Eyebrow",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Meet the founder",
+          "label": "Text"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dash",
+          "default": false,
+          "label": "Show leading dash",
+          "info": "Uses the color scheme's accent color"
+        }
+      ]
+    },
+    {
+      "type": "name",
+      "name": "Name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "name",
+          "default": "Your name",
+          "label": "Name",
+          "info": "Type [br] for a line break"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            { "value": "h2", "label": "t:sections.all.heading_size.options__1.label" },
+            { "value": "h1", "label": "t:sections.all.heading_size.options__2.label" },
+            { "value": "h0", "label": "t:sections.all.heading_size.options__3.label" },
+            { "value": "hxl", "label": "t:sections.all.heading_size.options__4.label" },
+            { "value": "hxxl", "label": "t:sections.all.heading_size.options__5.label" }
+          ],
+          "default": "h1",
+          "label": "t:sections.all.heading_size.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "options": [
+            { "value": "h1", "label": "H1 (main page heading)" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" },
+            { "value": "p", "label": "Paragraph" }
+          ],
+          "default": "h2",
+          "label": "Heading tag",
+          "info": "For SEO. Use H1 only if this is the page's main heading"
+        },
+        {
+          "type": "checkbox",
+          "id": "accent_strong",
+          "default": false,
+          "label": "Use accent color for bold text",
+          "info": "Bold text in this block uses the color scheme's accent color"
+        }
+      ]
+    },
+    {
+      "type": "role",
+      "name": "Role",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "role",
+          "default": "Founder & Shopify Developer",
+          "label": "Role or title"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            { "value": "subtitle", "label": "Subtitle" },
+            { "value": "h4", "label": "Small heading" },
+            { "value": "h3", "label": "Medium heading" }
+          ],
+          "default": "subtitle",
+          "label": "Style"
+        }
+      ]
+    },
+    {
+      "type": "bio",
+      "name": "Bio",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Share a little about who you are, what you do and how you like to work.</p>",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            { "value": "body", "label": "Body" },
+            { "value": "subtitle", "label": "Subtitle" }
+          ],
+          "default": "body",
+          "label": "Style"
+        },
+        {
+          "type": "checkbox",
+          "id": "accent_strong",
+          "default": false,
+          "label": "Use accent color for bold text",
+          "info": "Bold text in this block uses the color scheme's accent color"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "name": "Quote",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "default": "A short line in your own words.",
+          "label": "Quote"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            { "value": "subtitle", "label": "Subtitle" },
+            { "value": "h4", "label": "Small heading" },
+            { "value": "h3", "label": "Medium heading" }
+          ],
+          "default": "h4",
+          "label": "Style"
+        }
+      ]
+    },
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Based in",
+          "label": "Label"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "value",
+          "default": "Toronto, Canada",
+          "label": "Value"
+        },
+        {
+          "type": "paragraph",
+          "content": "Facts placed next to each other are shown together as one list"
+        }
+      ]
+    },
+    {
+      "type": "signature",
+      "name": "Signature",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Signature image",
+          "info": "A transparent PNG or SVG works best"
+        },
+        {
+          "type": "range",
+          "id": "width",
+          "min": 80,
+          "max": 320,
+          "step": 10,
+          "unit": "px",
+          "default": 160,
+          "label": "Width"
+        }
+      ]
+    },
+    {
+      "type": "partner_badge",
+      "name": "Shopify Partners badge",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "variant",
+          "options": [
+            { "value": "primary", "label": "Black (light backgrounds)" },
+            { "value": "inverted", "label": "White (dark backgrounds)" }
+          ],
+          "default": "primary",
+          "label": "Logo version"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Optional, e.g. your Shopify Partner Directory profile"
+        }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Social links",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shows the social links set in Theme settings > Social media"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "t:sections.image-with-text.blocks.button.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "default": "Work with me",
+          "label": "t:sections.image-with-text.blocks.button.settings.button_label.label",
+          "info": "t:sections.image-with-text.blocks.button.settings.button_label.info"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.image-with-text.blocks.button.settings.button_link.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_style_secondary",
+          "default": false,
+          "label": "t:sections.image-with-text.blocks.button.settings.outline_button.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_arrow",
+          "default": false,
+          "label": "Show arrow"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Profile",
+      "blocks": [
+        { "type": "eyebrow" },
+        { "type": "name" },
+        { "type": "role" },
+        { "type": "bio" },
+        { "type": "fact" },
+        {
+          "type": "fact",
+          "settings": { "label": "Experience", "value": "10+ years" }
+        },
+        { "type": "button" }
+      ]
+    }
+  ]
+}
+{% endschema %}

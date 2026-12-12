@@ -1,0 +1,257 @@
+/* Profile section: a person's photo beside their name, role, bio and details. */
+
+.profile__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ---------- Photo ---------- */
+
+.profile__photo-item {
+  display: flex;
+  justify-content: center;
+}
+
+.profile__photo {
+  width: var(--profile-photo-size, 100%);
+  aspect-ratio: var(--profile-ratio, 1);
+  border-radius: var(--media-radius);
+  /* Clip the zoomed image to the shape. */
+  isolation: isolate;
+}
+
+.profile__photo > img,
+.profile__photo > .placeholder-svg {
+  object-position: var(--profile-focal, center center);
+  transform: scale(var(--profile-zoom, 1));
+  transform-origin: var(--profile-focal, center center);
+}
+
+.profile__photo > .placeholder-svg {
+  fill: currentColor;
+}
+
+/* Rounded top-right corner. Comes before the circle and arch rules so those shapes win. */
+.profile__photo--corner {
+  border-radius: 0 4.5rem 0 0;
+  background: none;
+}
+
+.profile__photo--circle {
+  border-radius: 50%;
+}
+
+.profile__photo--arch {
+  border-radius: 999rem 999rem var(--media-radius) var(--media-radius);
+}
+
+.profile__photo--border {
+  border: var(--media-border-width) solid rgba(var(--color-foreground), var(--media-border-opacity));
+}
+
+/* ---------- Content ---------- */
+
+.profile__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  word-break: break-word;
+}
+
+.profile__content > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.profile__content > * + * {
+  margin-top: 2rem;
+}
+
+.profile__eyebrow + .profile__name,
+.profile__name + .profile__role {
+  margin-top: 1rem;
+}
+
+.profile__content > .profile__button + .profile__button {
+  margin-top: 1rem;
+}
+
+.profile__content > :not(.profile__button) + .profile__button,
+.profile__content > .profile__facts + * {
+  margin-top: 3rem;
+}
+
+.profile__role {
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.profile__bio p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.profile__bio > :last-child {
+  margin-bottom: 0;
+}
+
+.profile__eyebrow--dash {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.profile__eyebrow--dash::before {
+  content: '';
+  flex-shrink: 0;
+  width: 3rem;
+  height: max(0.2rem, 0.08em);
+  background-color: rgb(var(--color-accent, var(--color-button)));
+}
+
+.profile__quote {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 2rem;
+  border-left: 0.3rem solid rgb(var(--color-accent, var(--color-button)));
+  font-style: italic;
+}
+
+.profile__quote p {
+  margin: 0;
+}
+
+/* Facts: label/value rows divided by hairlines. */
+.profile__facts {
+  width: 100%;
+  margin-bottom: 0;
+  padding: 0;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.15);
+}
+
+.profile__fact {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) 2fr;
+  gap: 2rem;
+  align-items: baseline;
+  padding: 1.2rem 0;
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.15);
+}
+
+.profile__fact-label {
+  margin: 0;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.profile__fact-value {
+  margin: 0;
+}
+
+.profile__signature {
+  width: var(--signature-width, 16rem);
+  max-width: 100%;
+}
+
+.profile__signature img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Brand rule: the Partners logo is sized only, never recoloured. */
+.profile__badge-logo {
+  display: block;
+  height: 2.8rem;
+  width: auto;
+}
+
+.profile__badge-link {
+  display: inline-block;
+}
+
+.profile__social-list {
+  margin-left: -1.1rem;
+}
+
+/* ---------- Alignment ---------- */
+
+@media screen and (max-width: 749px) {
+  .profile__grid--mobile-reverse .profile__photo-item {
+    order: 2;
+  }
+
+  .profile__content--mobile-center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .profile__content--mobile-center .profile__fact {
+    grid-template-columns: 1fr 1fr;
+    text-align: left;
+  }
+
+  .profile__content--mobile-center .profile__social-list {
+    margin-left: 0;
+    justify-content: center;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .profile__grid {
+    gap: 5rem;
+  }
+
+  .profile__grid--small {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .profile__grid--medium {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .profile__grid--large {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .profile__grid--reverse.profile__grid--small {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .profile__grid--reverse.profile__grid--medium {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .profile__grid--reverse .profile__photo-item {
+    order: 2;
+  }
+
+  .profile__grid--middle {
+    align-items: center;
+  }
+
+  .profile__grid--bottom {
+    align-items: end;
+  }
+
+  .profile__content--desktop-center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .profile__content--desktop-center .profile__fact {
+    text-align: left;
+  }
+
+  .profile__content--desktop-center .profile__social-list {
+    margin-left: 0;
+    justify-content: center;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .profile__grid {
+    gap: 8rem;
+  }
+}
