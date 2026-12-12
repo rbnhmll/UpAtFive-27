@@ -67,56 +67,92 @@
         "anchor_id": ""
       }
     },
-    "image_with_text_AVMRNK": {
-      "type": "image-with-text",
+    "profile_eVQ9zw": {
+      "type": "profile",
       "blocks": {
-        "heading_VEheYK": {
-          "type": "heading",
+        "eyebrow_p6dGT9": {
+          "type": "eyebrow",
           "settings": {
-            "heading": "About Up at Five<strong>.</strong>",
-            "heading_size": "h0",
-            "accent_strong": true
+            "text": "Meet Up at Five",
+            "show_dash": false
           }
         },
-        "text_WCfQwN": {
-          "type": "text",
+        "name_kBcxj4": {
+          "type": "name",
           "settings": {
-            "text": "<p><strong>Up at Five is Robin Hamill, which means you are connected with the source from step one.</strong></p><p>No handing you off to another team once the contract is signed. We work together directly, using real human intelligence and communication, so that your vision is never lost in translation.</p>",
+            "name": "About Robin Hamill",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "accent_strong": false
+          }
+        },
+        "role_jTnVGy": {
+          "type": "role",
+          "settings": {
+            "role": "Owner & Shopify Consultant",
+            "text_size": "subtitle"
+          }
+        },
+        "bio_jg7t9h": {
+          "type": "bio",
+          "settings": {
+            "text": "<p><strong>Up at Five is Robin Hamill, which means you are connected with the source from step one.</strong></p><p>No handing you off to another team once the contract is signed. We work together directly, using real human t human intelligence and communication, so that your vision is never lost in translation.</p>",
             "text_style": "body",
             "accent_strong": false
           }
         },
-        "button_mgheYE": {
+        "fact_gtArym": {
+          "type": "fact",
+          "disabled": true,
+          "settings": {
+            "label": "Based in",
+            "value": "Toronto, Canada"
+          }
+        },
+        "fact_GtexXg": {
+          "type": "fact",
+          "settings": {
+            "label": "Experience",
+            "value": "10+ years"
+          }
+        },
+        "button_EpQFXT": {
           "type": "button",
           "settings": {
             "button_label": "Work with me",
             "button_link": "shopify://pages/contact-us",
-            "button_style_secondary": true,
+            "button_style_secondary": false,
             "button_arrow": true
           }
         }
       },
       "block_order": [
-        "heading_VEheYK",
-        "text_WCfQwN",
-        "button_mgheYE"
+        "eyebrow_p6dGT9",
+        "name_kBcxj4",
+        "role_jTnVGy",
+        "bio_jg7t9h",
+        "fact_gtArym",
+        "fact_GtexXg",
+        "button_EpQFXT"
       ],
-      "name": "t:sections.image-with-text.presets.name",
+      "custom_css": [],
+      "name": "Profile",
       "settings": {
         "image": "shopify://shop_images/robin.png",
-        "height": "small",
-        "desktop_image_width": "small",
-        "layout": "text_first",
-        "image_behavior": "none",
-        "content_layout": "no-overlap",
+        "photo_shape": "square",
+        "photo_zoom": 100,
+        "photo_size": 100,
         "show_border": false,
-        "desktop_content_position": "top",
+        "desktop_photo_width": "medium",
+        "layout": "text_first",
+        "mobile_photo_below": false,
+        "desktop_content_position": "middle",
         "desktop_content_alignment": "left",
         "mobile_content_alignment": "left",
-        "section_color_scheme": "",
         "color_scheme": "",
-        "padding_top": 100,
-        "padding_bottom": 100,
+        "person_schema": false,
+        "padding_top": 36,
+        "padding_bottom": 36,
         "anchor_id": ""
       }
     },
@@ -246,7 +282,7 @@
   "order": [
     "main",
     "rich_text_L3ziwV",
-    "image_with_text_AVMRNK",
+    "profile_eVQ9zw",
     "metrics_hcQMW6",
     "rich_text_7yyHTg"
   ]
