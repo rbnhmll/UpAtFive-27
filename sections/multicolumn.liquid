@@ -80,7 +80,7 @@
     {%- endunless -%}
     <slider-component class="slider-mobile-gutter">
       <ul
-        class="multicolumn-list contains-content-container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop{% if show_mobile_slider %} slider slider--tablet grid--peek{% endif %}{% if section.settings.column_spacing == 0 %} multicolumn-list--collapsed{% endif %}{% if section.settings.text_to_bottom %} multicolumn-list--text-bottom{% endif %}"
+        class="multicolumn-list contains-content-container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop{% if show_mobile_slider %} slider slider--tablet grid--peek{% endif %}{% if section.settings.column_spacing == 0 %} multicolumn-list--collapsed{% endif %}{% if section.settings.text_to_bottom %} multicolumn-list--text-bottom{% endif %}{% if section.settings.card_link and section.settings.card_lift %} multicolumn-list--lift{% endif %}"
         id="Slider-{{ section.id }}"
         role="list"
       >
@@ -365,6 +365,14 @@
       "default": false,
       "label": "Make whole card clickable",
       "info": "Columns with a link become one large click target. The column's link label still shows as a visual cue."
+    },
+    {
+      "type": "checkbox",
+      "id": "card_lift",
+      "default": false,
+      "label": "Lift cards on hover and focus",
+      "info": "Clickable cards rise slightly and gain a soft shadow",
+      "visible_if": "{{ section.settings.card_link }}"
     },
     {
       "type": "range",

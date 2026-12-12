@@ -330,8 +330,37 @@
   outline-offset: -0.4rem;
 }
 
+/* Lift: linked cards rise and gain a shadow on hover or keyboard focus.
+   z-index keeps a lifted card above its neighbours when the column gap is 0. */
+.multicolumn-list--lift .multicolumn-card--linked {
+  transition: transform var(--duration-default) ease, box-shadow var(--duration-default) ease;
+}
+
+.multicolumn-list--lift .multicolumn-card--linked:has(.multicolumn-card__link:focus-visible) {
+  z-index: 1;
+  transform: translateY(-0.4rem);
+  box-shadow: 0 0.8rem 2rem rgba(var(--color-shadow), 0.12);
+}
+
+/* Hover only on devices with a real pointer, so a tap doesn't leave a card stuck up. */
+@media (hover: hover) {
+  .multicolumn-list--lift .multicolumn-card--linked:hover {
+    z-index: 1;
+    transform: translateY(-0.4rem);
+    box-shadow: 0 0.8rem 2rem rgba(var(--color-shadow), 0.12);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .multicolumn-card--linked .multicolumn-card__cue .icon-wrap {
+    transition: none;
+  }
+
+  /* Keep the shadow as the hover cue, without the movement. */
+  .multicolumn-list--lift .multicolumn-card--linked,
+  .multicolumn-list--lift .multicolumn-card--linked:hover,
+  .multicolumn-list--lift .multicolumn-card--linked:has(.multicolumn-card__link:focus-visible) {
+    transform: none;
     transition: none;
   }
 }
