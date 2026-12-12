@@ -137,7 +137,7 @@
         "metric_a4": {
           "type": "metric",
           "settings": {
-            "number": "1000+",
+            "number": "5,000+",
             "label": "Sunrises witnessed"
           }
         }
