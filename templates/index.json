@@ -612,7 +612,7 @@
         "text_zrWLcn": {
           "type": "text",
           "settings": {
-            "text": "<p>As much as possible, it is our mission to make you the keeper of your own domain, so you can continue to build your business.&nbsp;This means building everything in such a way that you can self manage, so we can step away and let you ride into the sunset.</p>",
+            "text": "<p>You know your business better than anyone, &nbsp;which is why it is our mission to make you the keeper of your own domain, so you can continue to build your business.&nbsp;This means developing everything in such a way that you can self manage, so we can step away and let you drive your story.</p>",
             "accent_strong": false
           }
         },
@@ -873,10 +873,10 @@
         "heading_VBKMW9": {
           "type": "heading",
           "settings": {
-            "heading": "Let's talk",
+            "heading": "Let's connect, human to human<strong>.</strong>",
             "heading_size": "h1",
             "heading_tag": "h2",
-            "accent_strong": false
+            "accent_strong": true
           }
         },
         "column_break_3dfCDk": {
@@ -891,7 +891,7 @@
         "text_4FnVp4": {
           "type": "text",
           "settings": {
-            "text": "<p>Interested in exploring how we can support the growth of your business? Start the conversation.</p>",
+            "text": "<p>Interested in exploring how we can support the growth of your business? Start by reaching out.</p>",
             "accent_strong": false
           }
         },
