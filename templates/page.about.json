@@ -148,51 +148,50 @@
         "anchor_id": ""
       }
     },
-    "metrics_hcQMW6": {
+    "metrics_rGHVqN": {
       "type": "metrics",
       "blocks": {
-        "metric_6UK76t": {
+        "metric_nh4BhC": {
           "type": "metric",
           "settings": {
-            "number": "100+",
-            "label": "Metric name"
+            "number": "10 years",
+            "label": "Shopify experience"
           }
         },
-        "metric_mtX9jV": {
+        "metric_iC3KBk": {
           "type": "metric",
           "settings": {
-            "number": "100+",
-            "label": "Metric name"
+            "number": "7+",
+            "label": "Client time zones"
           }
         },
-        "metric_JMtKHH": {
+        "metric_KWGcDW": {
           "type": "metric",
           "settings": {
-            "number": "100+",
-            "label": "Metric name"
+            "number": "6",
+            "label": "Concentrations"
           }
         },
-        "metric_4iqJJJ": {
+        "metric_3b6tNP": {
           "type": "metric",
           "settings": {
-            "number": "100+",
-            "label": "Metric name"
+            "number": "5,000+",
+            "label": "Sunrises witnessed"
           }
         }
       },
       "block_order": [
-        "metric_6UK76t",
-        "metric_mtX9jV",
-        "metric_JMtKHH",
-        "metric_4iqJJJ"
+        "metric_nh4BhC",
+        "metric_iC3KBk",
+        "metric_KWGcDW",
+        "metric_3b6tNP"
       ],
-      "name": "Metrics",
       "settings": {
         "title": "",
         "heading_size": "h1",
-        "number_size": "h0",
+        "number_size": "h1",
         "text_alignment": "left",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "padding_top": 36,
         "padding_bottom": 36,
         "anchor_id": ""
@@ -232,7 +231,7 @@
         "text_khhit3": {
           "type": "text",
           "settings": {
-            "text": "<p>Up at Five is a small agency, but with years of experience in the Shopify space we have developed connections with some of the most talented people in the industry; designers, photographers, and SEO experts.</p><p>Being small doesn't mean being limited.&nbsp;Come see what we can do together.</p>",
+            "text": "<p>Up at Five is a small shop, but with years of experience in the Shopify space we have developed connections with some of the most talented people in the industry; product designers, photographers, and SEO experts.</p><p>Being small doesn't mean being limited.&nbsp;Come see what we can do together.</p>",
             "accent_strong": false
           }
         },
@@ -275,7 +274,7 @@
     "main",
     "rich_text_L3ziwV",
     "profile_eVQ9zw",
-    "metrics_hcQMW6",
+    "metrics_rGHVqN",
     "rich_text_7yyHTg"
   ]
 }
