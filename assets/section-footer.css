@@ -315,6 +315,45 @@
   margin-top: 1.5rem;
 }
 
+/* Tagline flag: on hover the text slides left and the flag fades in where the
+   text ended. The flag is absolutely positioned so it takes no space at rest. */
+.footer__tagline-text--flag {
+  position: relative;
+  display: inline-block;
+  --footer-flag-shift: 1.8em;
+}
+
+.footer__tagline-label,
+.footer__tagline-flag {
+  display: inline-block;
+  transition: transform var(--duration-medium) ease, opacity var(--duration-medium) ease;
+}
+
+.footer__tagline-flag {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  opacity: 0;
+  transform: translate(0.6em, -50%);
+  pointer-events: none;
+}
+
+.footer__tagline-text--flag:hover .footer__tagline-label {
+  transform: translateX(calc(var(--footer-flag-shift) * -1));
+}
+
+.footer__tagline-text--flag:hover .footer__tagline-flag {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__tagline-label,
+  .footer__tagline-flag {
+    transition: none;
+  }
+}
+
 /* Shopify Partners logo, used as supplied (brand rule: no recolouring). Width follows its proportions. */
 .footer__partner-link {
   display: inline-block;

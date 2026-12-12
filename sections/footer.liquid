@@ -333,7 +333,15 @@
             </div>
           {%- endif -%}
           {%- if section.settings.tagline != blank -%}
-            <small class="copyright__content">{{ section.settings.tagline | escape }}</small>
+            {%- if section.settings.tagline_flag -%}
+              <small class="copyright__content footer__tagline-text footer__tagline-text--flag">
+                <span class="footer__tagline-label">{{ section.settings.tagline | escape }}</span>
+                {%- comment -%} Decorative: revealed on hover, hidden from screen readers. {%- endcomment -%}
+                <span class="footer__tagline-flag" aria-hidden="true">🇨🇦</span>
+              </small>
+            {%- else -%}
+              <small class="copyright__content">{{ section.settings.tagline | escape }}</small>
+            {%- endif -%}
           {%- endif -%}
         </div>
       {%- endif -%}
@@ -541,6 +549,14 @@
       "id": "tagline",
       "default": "Built with intention in B.C. Canada",
       "label": "Bottom-right text"
+    },
+    {
+      "type": "checkbox",
+      "id": "tagline_flag",
+      "default": true,
+      "label": "Reveal Canadian flag on hover",
+      "info": "The text slides left to show 🇨🇦",
+      "visible_if": "{{ section.settings.tagline != blank }}"
     },
     {
       "type": "checkbox",
