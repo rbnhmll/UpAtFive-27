@@ -91,13 +91,28 @@
                     {%- if block.settings.menu != blank -%}
                       <ul class="footer-block__details-content list-unstyled">
                         {%- for link in block.settings.menu.links -%}
-                          <li>
+                          {%- liquid
+                            # Links set to just "#" are left out on the live site. In the theme editor
+                            # they stay visible with a warning so they're easy to find and fix.
+                            assign link_url = link.url | strip
+                            assign placeholder_link = false
+                            if block.settings.hide_placeholder_links and link_url == '#'
+                              unless request.design_mode
+                                continue
+                              endunless
+                              assign placeholder_link = true
+                            endif
+                          -%}
+                          <li{% if placeholder_link %} class="footer__placeholder-link"{% endif %}>
                             <a
                               href="{{ link.url }}"
                               class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}"
                             >
                               {{ link.title | escape }}
                             </a>
+                            {%- if placeholder_link -%}
+                              <span class="footer__placeholder-note">Hidden on live site: link is #</span>
+                            {%- endif -%}
                           </li>
                         {%- endfor -%}
                       </ul>
@@ -372,6 +387,13 @@
           "id": "menu",
           "default": "footer",
           "label": "t:sections.footer.blocks.link_list.settings.menu.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_placeholder_links",
+          "default": true,
+          "label": "Hide links set to #",
+          "info": "Menu items whose link is just # are left out on the live site. In the theme editor they stay visible with a warning"
         },
         {
           "type": "checkbox",
