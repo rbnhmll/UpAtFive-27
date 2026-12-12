@@ -86,27 +86,12 @@
             "accent_strong": false
           }
         },
-        "role_jTnVGy": {
-          "type": "role",
-          "settings": {
-            "role": "Owner & Shopify Consultant",
-            "text_size": "subtitle"
-          }
-        },
         "bio_jg7t9h": {
           "type": "bio",
           "settings": {
-            "text": "<p><strong>Up at Five is Robin Hamill, which means you are connected with the source from step one.</strong></p><p>No handing you off to another team once the contract is signed. We work together directly, using real human t human intelligence and communication, so that your vision is never lost in translation.</p>",
+            "text": "<p><strong>Up at Five is a small shop run by Robin Hamill, not some big anonymous agency.</strong></p><p>This means you are connected with the source from step one. No handing you off to some other team once the contract is signed. We work together directly, using real human to human intelligence and communication, so that your vision is never lost in translation.</p>",
             "text_style": "body",
             "accent_strong": false
-          }
-        },
-        "fact_gtArym": {
-          "type": "fact",
-          "disabled": true,
-          "settings": {
-            "label": "Based in",
-            "value": "Toronto, Canada"
           }
         },
         "fact_GtexXg": {
@@ -114,6 +99,13 @@
           "settings": {
             "label": "Experience",
             "value": "10+ years"
+          }
+        },
+        "fact_gtArym": {
+          "type": "fact",
+          "settings": {
+            "label": "Based in",
+            "value": "British Columbia, Canada"
           }
         },
         "button_EpQFXT": {
@@ -129,10 +121,9 @@
       "block_order": [
         "eyebrow_p6dGT9",
         "name_kBcxj4",
-        "role_jTnVGy",
         "bio_jg7t9h",
-        "fact_gtArym",
         "fact_GtexXg",
+        "fact_gtArym",
         "button_EpQFXT"
       ],
       "custom_css": [],
@@ -140,6 +131,7 @@
       "settings": {
         "image": "shopify://shop_images/robin.png",
         "photo_shape": "square",
+        "corner_accent": true,
         "photo_zoom": 100,
         "photo_size": 100,
         "show_border": false,
@@ -240,7 +232,7 @@
         "text_khhit3": {
           "type": "text",
           "settings": {
-            "text": "<p>Up at Five is a small agency, but with years of experience in the Shopify space we have developed connections with some of the most talented people in the industry; designers, photographers, and SEO experts.</p><p>Being small doesn't mean being limited.&nbsp;Come see what we can do together</p>",
+            "text": "<p>Up at Five is a small agency, but with years of experience in the Shopify space we have developed connections with some of the most talented people in the industry; designers, photographers, and SEO experts.</p><p>Being small doesn't mean being limited.&nbsp;Come see what we can do together.</p>",
             "accent_strong": false
           }
         },

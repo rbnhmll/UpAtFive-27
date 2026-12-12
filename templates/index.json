@@ -307,6 +307,7 @@
         "image_width": "full",
         "image_ratio": "adapt",
         "card_link": false,
+        "card_lift": false,
         "title_text_spacing": 120,
         "text_to_bottom": false,
         "button_label": "",
@@ -485,6 +486,7 @@
         "image_width": "full",
         "image_ratio": "adapt",
         "card_link": true,
+        "card_lift": true,
         "title_text_spacing": 12,
         "text_to_bottom": false,
         "button_label": "",
@@ -533,7 +535,7 @@
         "bio_rfDiqP": {
           "type": "bio",
           "settings": {
-            "text": "<p><strong>Up at Five is a small shop run by Robin Hamill, not some anonymous big agency.</strong></p><p>This means you are connected with the source from step one. No handing you off to another team once the contract is signed. We work together directly, using real human to human intelligence and communication, so that your vision is never lost in translation.</p>",
+            "text": "<p><strong>Up at Five is a small shop run by Robin Hamill, not some big anonymous agency.</strong></p><p>This means you are connected with the source from step one. No handing you off to some other team once the contract is signed. We work together directly, using real human to human intelligence and communication, so that your vision is never lost in translation.</p>",
             "text_style": "body",
             "accent_strong": false
           }
@@ -548,6 +550,7 @@
         },
         "fact_KyPYiM": {
           "type": "fact",
+          "disabled": true,
           "settings": {
             "label": "Experience",
             "value": "10+ years"
