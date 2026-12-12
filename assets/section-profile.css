@@ -35,7 +35,7 @@
 
 /* Rounded top-right corner. Comes before the circle and arch rules so those shapes win. */
 .profile__photo--corner {
-  border-radius: 0 4.5rem 0 0;
+  border-radius: 0 4rem 0 0;
   background: none;
 }
 
