@@ -177,7 +177,6 @@
       "disabled": true,
       "name": "t:sections.image-banner.presets.name",
       "settings": {
-        "image": "shopify://shop_images/apps-for-life.jpg",
         "image_overlay_opacity": 0,
         "image_height": "small",
         "image_behavior": "none",
@@ -720,8 +719,8 @@
         "blog": "",
         "post_limit": 3,
         "projects": [
-          "mockingbird",
-          "skiis-biikes",
+          "casualife",
+          "halo-bar",
           "yorkshire-valley-farms"
         ],
         "projects_view_all_link": "",
@@ -751,10 +750,10 @@
     "logo_grid_a7BgxW": {
       "type": "logo-grid",
       "blocks": {
-        "client_dhYUE7": {
+        "client_mg8Qit": {
           "type": "client",
           "settings": {
-            "client": "halo-bar",
+            "client": "casualife",
             "scale": 100,
             "offset_y": 0
           }
@@ -764,6 +763,14 @@
           "settings": {
             "client": "yorkshire-valley-farms",
             "scale": 120,
+            "offset_y": 0
+          }
+        },
+        "client_dhYUE7": {
+          "type": "client",
+          "settings": {
+            "client": "halo-bar",
+            "scale": 100,
             "offset_y": 0
           }
         },
@@ -809,6 +816,7 @@
         },
         "client_pTyC9W": {
           "type": "client",
+          "disabled": true,
           "settings": {
             "client": "wwf",
             "scale": 120,
@@ -834,8 +842,9 @@
         }
       },
       "block_order": [
-        "client_dhYUE7",
+        "client_mg8Qit",
         "client_4TketU",
+        "client_dhYUE7",
         "client_JNVYmM",
         "client_pkzaEQ",
         "client_axNNra",

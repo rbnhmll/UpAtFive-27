@@ -12,20 +12,22 @@
     "main": {
       "type": "main-page",
       "settings": {
+        "full_width": true,
         "padding_top": 28,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "anchor_id": ""
       }
     },
     "project_grid": {
       "type": "project-grid",
       "settings": {
         "projects": [
+          "casualife",
           "halo-bar",
           "yorkshire-valley-farms",
           "mockingbird",
           "skiis-biikes",
-          "miracle-10",
-          "jenny-bird"
+          "miracle-10"
         ],
         "title": "",
         "text": "",
@@ -40,7 +42,8 @@
         "card_link_label": "View case study",
         "color_scheme": "scheme-1",
         "padding_top": 36,
-        "padding_bottom": 60
+        "padding_bottom": 60,
+        "anchor_id": ""
       }
     },
     "cta": {
@@ -51,14 +54,18 @@
           "settings": {
             "subheading": "Have a project in mind?",
             "text_size": "h4",
-            "show_dash": true
+            "subheading_tag": "h3",
+            "show_dash": true,
+            "accent_strong": false
           }
         },
         "cta_heading": {
           "type": "heading",
           "settings": {
             "heading": "Let's build what's next.",
-            "heading_size": "h0"
+            "heading_size": "h0",
+            "heading_tag": "h2",
+            "accent_strong": false
           }
         },
         "cta_button": {
@@ -88,7 +95,8 @@
         "show_border_top": true,
         "show_border_bottom": false,
         "padding_top": 60,
-        "padding_bottom": 60
+        "padding_bottom": 60,
+        "anchor_id": ""
       }
     }
   },
