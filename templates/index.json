@@ -864,7 +864,7 @@
         "columns_mobile": 3,
         "logo_height": 60,
         "gap_horizontal": 48,
-        "gap_vertical": 48,
+        "gap_vertical": 76,
         "grayscale": false,
         "open_new_tab": true,
         "color_scheme": "",
@@ -872,7 +872,7 @@
         "name_field": "name",
         "link_field": "url",
         "padding_top": 48,
-        "padding_bottom": 48,
+        "padding_bottom": 100,
         "anchor_id": ""
       }
     },
