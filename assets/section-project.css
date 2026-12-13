@@ -290,6 +290,62 @@
   margin-top: 0.4rem;
 }
 
+/* Inline, comma-separated list (e.g. Allies). The comma is visual only: the
+   "/ ''" alt text stops screen readers announcing it, as they already hear a list. */
+.project-facts__inline li {
+  display: inline;
+}
+
+.project-facts__inline li:not(:last-child)::after {
+  content: ', ';
+  content: ', ' / '';
+}
+
+/* Ally tooltip: the company name above the link on hover or keyboard focus.
+   Styled like the theme's other popups (cart disclosure tooltip). */
+.project-ally {
+  position: relative;
+}
+
+.project-ally__tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: 0;
+  z-index: 3;
+  width: max-content;
+  max-width: min(28rem, calc(100vw - 4rem));
+  padding: 0.6rem 1rem;
+  background-color: rgb(var(--color-background));
+  border: var(--popup-border-width) solid rgba(var(--color-foreground), var(--popup-border-opacity));
+  box-shadow: var(--popup-shadow-horizontal-offset) var(--popup-shadow-vertical-offset)
+    var(--popup-shadow-blur-radius) rgba(var(--color-shadow), var(--popup-shadow-opacity));
+  color: rgb(var(--color-foreground));
+  font-size: 1.2rem;
+  line-height: 1.35;
+  letter-spacing: 0;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(0.3rem);
+  transition: opacity var(--duration-short) ease, visibility var(--duration-short) ease,
+    transform var(--duration-short) ease;
+}
+
+.project-ally:hover .project-ally__tooltip,
+.project-ally:focus-visible .project-ally__tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-ally__tooltip {
+    transform: none;
+    transition: none;
+  }
+}
+
 .project-facts__tags {
   display: flex;
   flex-wrap: wrap;

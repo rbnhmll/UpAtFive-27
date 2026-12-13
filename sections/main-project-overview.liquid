@@ -27,8 +27,15 @@
     endcase
   endif
 
+  # Allies: the project's `allies` field, a list of `ally` metaobject references.
+  # Always an array here (empty when the project has none).
+  assign allies = '' | split: ','
+  if project.allies.type == 'list.metaobject_reference'
+    assign allies = project.allies.value
+  endif
+
   assign has_facts = false
-  if show_logo or platform != '' or project.client_name != blank or project.location != blank or project.store_url != blank or project.industry != blank or project.launch_date != blank or project.services != blank or project.tech_stack != blank
+  if show_logo or platform != '' or project.client_name != blank or project.location != blank or project.store_url != blank or project.industry != blank or project.launch_date != blank or project.services != blank or project.tech_stack != blank or allies.size > 0
     assign has_facts = true
   endif
   assign has_story = false
@@ -155,6 +162,54 @@
                     <ul class="project-facts__tags list-unstyled" role="list">
                       {%- for item in project.tech_stack.value -%}
                         <li><span class="badge color-{{ settings.industry_badge_color_scheme }}">{{ item | escape }}</span></li>
+                      {%- endfor -%}
+                    </ul>
+                  </dd>
+                </div>
+              {%- endif -%}
+              {%- if allies.size > 0 -%}
+                <div class="project-facts__item">
+                  <dt>{{ section.settings.label_allies | escape }}</dt>
+                  <dd>
+                    <ul class="project-facts__inline list-unstyled" role="list">
+                      {%- for ally in allies -%}
+                        {%- comment -%}
+                          Ally metaobject fields (all single line text unless noted):
+                            ally.field   - their speciality, e.g. "Photography". The visible link text.
+                            ally.url     - (URL) their website. Opens in a new tab.
+                            ally.company - their business name. Screen-reader context for the link.
+                            ally.name    - the person's name. Context fallback when there's no company.
+                          Commas between items come from CSS (section-project.css), so they skip
+                          allies with no field and aren't announced by screen readers.
+                        {%- endcomment -%}
+                        {%- liquid
+                          assign ally_label = ally.field.value | strip
+                          assign ally_who = ally.company.value | strip
+                          if ally_who == blank
+                            assign ally_who = ally.name.value | strip
+                          endif
+                        -%}
+                        {%- if ally_label != blank -%}
+                          <li>
+                            {%- if ally.url != blank -%}
+                              <a href="{{ ally.url.value }}" class="link project-ally" target="_blank" rel="noopener">
+                                {{- ally_label | escape -}}
+                                <span class="visually-hidden">
+                                  {%- if ally_who != blank %} by {{ ally_who | escape }}{% endif %} (opens in a new tab)</span
+                                >
+                                {%- if ally_who != blank -%}
+                                  {%- comment -%} Visual only: the hidden text above already says who. {%- endcomment -%}
+                                  <span class="project-ally__tooltip" aria-hidden="true">{{ ally_who | escape }}</span>
+                                {%- endif -%}
+                              </a>
+                            {%- else -%}
+                              {{ ally_label | escape }}
+                              {%- if ally_who != blank -%}
+                                <span class="visually-hidden"> by {{ ally_who | escape }}</span>
+                              {%- endif -%}
+                            {%- endif -%}
+                          </li>
+                        {%- endif -%}
                       {%- endfor -%}
                     </ul>
                   </dd>
@@ -328,6 +383,7 @@
     { "type": "text", "id": "label_launched", "default": "Launched", "label": "Launch date" },
     { "type": "text", "id": "label_services", "default": "Services", "label": "Services" },
     { "type": "text", "id": "label_tech", "default": "Tech stack", "label": "Tech stack" },
+    { "type": "text", "id": "label_allies", "default": "Allies", "label": "Allies" },
     { "type": "text", "id": "label_client_summary", "default": "About [client]", "label": "Client summary heading", "info": "[client] is replaced with the client name. Leave blank to hide the heading." },
     { "type": "text", "id": "client_fallback", "default": "the client", "label": "Client name fallback", "info": "Used for [client] when a project has no client name" },
     { "type": "text", "id": "label_challenge", "default": "The challenge", "label": "Challenge" },
